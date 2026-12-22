@@ -1,0 +1,7 @@
+"""Базовый декларативный класс SQLAlchemy 2.x."""
+
+from sqlalchemy.orm import DeclarativeBase
+
+
+class Base(DeclarativeBase):
+    """Базовый класс для всех таблиц БД."""

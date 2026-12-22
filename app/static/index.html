@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vault Admin</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      margin: 0;
+      padding: 24px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    h1, h2 { margin-top: 0; }
+    .hidden { display: none; }
+    .form-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    input[type="email"], input[type="password"], input[type="text"] {
+      padding: 8px 12px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      font-size: 14px;
+      min-width: 240px;
+    }
+    button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    button.secondary { background: #475569; }
+    button.secondary:hover { background: #334155; }
+    .error {
+      color: #b91c1c;
+      background: #fee2e2;
+      border: 1px solid #fecaca;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-top: 10px;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+    th { background: #f8fafc; }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Блок 1: Форма входа -->
+    <section id="login-section" class="card">
+      <h1>Vault Admin — Вход</h1>
+      <form id="login-form">
+        <div class="form-row">
+          <input id="email" type="email" placeholder="admin@example.com" required />
+          <input id="password" type="password" placeholder="Пароль" required />
+          <button type="submit">Войти</button>
+        </div>
+      </form>
+      <div id="login-error" class="error hidden"></div>
+    </section>
+
+    <!-- Блок 2: Панель администратора -->
+    <section id="admin-section" class="hidden">
+      <div class="card">
+        <div class="topbar">
+          <div>
+            <h1 style="margin:0;">Панель администратора Vault</h1>
+            <small id="current-user-label" style="color:#475569;"></small>
+          </div>
+          <button id="logout-btn" class="secondary">Выйти</button>
+        </div>
+
+        <h2>Создать OAuth-клиента</h2>
+        <form id="create-client-form" class="form-row">
+          <input id="client-name" type="text" placeholder="Название приложения" required />
+          <label>
+            <input id="client-confidential" type="checkbox" />
+            Конфиденциальный клиент
+          </label>
+          <button type="submit">Создать клиента</button>
+        </form>
+        <div id="admin-error" class="error hidden"></div>
+      </div>
+
+      <div class="card">
+        <h2>Зарегистрированные OAuth-клиенты</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Client ID</th>
+              <th>Название</th>
+              <th>Тип</th>
+              <th>Создан</th>
+            </tr>
+          </thead>
+          <tbody id="clients-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Последние события аудита</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Время</th>
+              <th>Событие</th>
+              <th>Actor ID</th>
+              <th>IP</th>
+              <th>Метаданные</th>
+            </tr>
+          </thead>
+          <tbody id="audit-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
